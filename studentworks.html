@@ -174,9 +174,59 @@
         }
         .student-video-box h3 { font-size: 1.4rem; color: var(--navy-primary); margin-bottom: 8px; }
         .student-video-box video { width: 100%; max-height: 480px; margin-top: 20px; background-color: black; border-radius: var(--radius); object-fit: cover; }
+/* FOOTER (Matched with index.html) */
+        footer { 
+            background-color: var(--navy-dark); 
+            color: #94a3b8; 
+            padding: 60px 0 30px; 
+            margin-top: 80px; 
+            font-size: 0.9rem; 
+            border-top: 3px solid var(--navy-primary); 
+        }
+        .footer-grid { 
+            display: grid; 
+            grid-template-columns: 1.5fr repeat(3, 1fr); 
+            gap: 40px; 
+            margin-bottom: 40px; 
+        }
+        .footer-brand h2 { color: white; font-size: 1.25rem; margin-bottom: 12px; }
+        .footer-col h4 { 
+            color: white; 
+            font-size: 0.95rem; 
+            font-weight: 700; 
+            margin-bottom: 16px; 
+            font-family: 'Noto Sans TC', sans-serif; 
+            text-transform: uppercase; 
+            letter-spacing: 0.05em; 
+        }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a:hover { color: white; text-decoration: underline; }
+        .footer-bottom { 
+            border-top: 1px solid rgba(255, 255, 255, 0.1); 
+            padding-top: 24px; 
+            text-align: center; 
+            font-size: 0.85rem; 
+        }
 
-        footer { background-color: var(--navy-dark); color: #94a3b8; padding: 40px 0; text-align: center; margin-top: 80px; font-size: 0.88rem; border-top: 3px solid var(--navy-primary); }
+        /* ==========================================================================
+           RESPONSIVE MEDIA QUERIES (TABLET & MOBILE)
+           ========================================================================== */
+        @media (max-width: 960px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
 
+        @media (max-width: 680px) {
+            .nav-container { flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px 0; }
+            .nav-menu { width: 100%; gap: 10px; }
+            .nav-link { font-size: 0.88rem; padding: 6px 10px; }
+            .page-banner { padding: 44px 0; }
+            .page-banner h1 { font-size: 1.75rem; }
+            .section-padding { padding: 48px 0; }
+            .section-heading { font-size: 1.5rem; }
+            .student-video-box { padding: 20px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+        }
         /* ==========================================================================
            RESPONSIVE MEDIA QUERIES (TABLET & MOBILE)
            ========================================================================== */
@@ -283,8 +333,46 @@
     <!-- FOOTER -->
     <footer>
         <div class="container">
-            <p>© 2026 慈濟大學經營管理學系 版權所有 | Student Academic Portfolio</p>
-            <p style="margin-top: 10px;"><a href="index.html" style="color: #38bdf8; font-weight: 500;">← 返回系所介紹首頁 (index.html)</a></p>
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h2>慈濟大學 經營管理學系</h2>
+                    <p style="font-size: 0.85rem; line-height: 1.6;">
+                        Department of Business Management, Tzu Chi University<br>
+                        地址：970 花蓮市介仁街67號<br>
+                        電話：(03) 857-2677 分機 31682 | 電子郵件：ss62@gms.tcu.edu.tw
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>快速導覽</h4>
+                    <ul>
+                        <li><a href="index.html">系所首頁</a></li>
+                        <li><a href="index.html#vision">辦學願景</a></li>
+                        <li><a href="index.html#facilities">實務場域</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>學生成果</h4>
+                    <ul>
+                        <li><a href="studentworks.html#capstones">畢業專題展示</a></li>
+                        <li><a href="studentworks.html#videos">簡報影片專區</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>個人資料窗口</h4>
+                    <p style="font-size: 0.85rem; line-height: 1.6;">
+                        林珍如 主任<br>
+                        電話：03-857-2677 #33126<br>
+                        信箱：lih5374@gms.tcu.edu.tw
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                © 2026 慈濟大學經營管理學系 版權所有 | Tzu Chi University Department of Business Management
+            </div>
         </div>
     </footer>
 
