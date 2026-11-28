@@ -28,11 +28,10 @@
             --bg-surface: #ffffff;
             --bg-alt: #f1f5f9;
             --border-color: #cbd5e1;
-            --border-dark: #334155;
-            --radius: 4px;              /* Sharpened Corporate Edges */
+            --radius: 4px;
             --shadow-subtle: 0 4px 12px rgba(10, 37, 64, 0.05);
-            --shadow-card: 0 10px 20px rgba(10, 37, 64, 0.08);
-            --transition: all 0.25s ease-in-out;
+            --shadow-card: 0 12px 24px rgba(10, 37, 64, 0.12);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -45,7 +44,6 @@
             line-height: 1.7; 
         }
 
-        /* Academic Executive Headings */
         h1, h2, h3, h4, .serif-font { 
             font-family: 'Noto Serif TC', serif; 
             color: var(--text-heading); 
@@ -54,7 +52,16 @@
 
         a { text-decoration: none; color: inherit; transition: var(--transition); }
         ul { list-style: none; }
-        img, video { max-width: 100%; display: block; border-radius: var(--radius); }
+
+        /* RWD FLUID IMAGES & MEDIA */
+        img, video { 
+            width: 100%;
+            max-width: 100%; 
+            height: auto;
+            display: block; 
+            border-radius: var(--radius); 
+        }
+
         .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
         .section-padding { padding: 80px 0; }
 
@@ -81,11 +88,12 @@
             border-bottom: 2px solid var(--navy-primary);
             box-shadow: var(--shadow-subtle);
         }
-        .nav-container { display: flex; justify-content: space-between; align-items: center; height: 85px; }
-        .brand-logo { display: flex; align-items: center; gap: 16px; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; min-height: 85px; padding: 10px 0; }
+        .brand-logo { display: flex; align-items: center; gap: 14px; }
         .logo-symbol {
             width: 46px;
             height: 46px;
+            flex-shrink: 0;
             background-color: var(--navy-primary);
             color: var(--bg-surface);
             display: flex;
@@ -94,10 +102,10 @@
             font-size: 1.4rem;
             border-radius: var(--radius);
         }
-        .logo-text h1 { font-size: 1.3rem; font-weight: 700; color: var(--navy-primary); line-height: 1.2; }
-        .logo-text p { font-size: 0.75rem; color: var(--text-muted); font-family: 'Cinzel', serif; letter-spacing: 0.08em; }
+        .logo-text h1 { font-size: 1.25rem; font-weight: 700; color: var(--navy-primary); line-height: 1.2; }
+        .logo-text p { font-size: 0.72rem; color: var(--text-muted); font-family: 'Cinzel', serif; letter-spacing: 0.08em; }
 
-        .nav-menu { display: flex; align-items: center; gap: 28px; }
+        .nav-menu { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
         .nav-link { font-size: 0.95rem; font-weight: 500; color: var(--text-heading); padding: 6px 0; border-bottom: 2px solid transparent; }
         .nav-link:hover, .nav-link.active { color: var(--navy-primary); border-bottom-color: var(--navy-primary); }
         .nav-link.btn-nav {
@@ -109,44 +117,176 @@
         }
         .nav-link.btn-nav:hover { background-color: var(--blue-accent); color: white; }
 
-        /* HERO SECTION */
+        /* ==========================================================================
+           FULL-SCREEN BACKGROUND HERO SLIDESHOW
+           ========================================================================== */
         .hero {
-            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 100%);
+            position: relative;
+            width: 100%;
+            min-height: calc(100vh - 125px); /* Full screen menyesuaikan sisa tinggi navbar */
+            display: flex;
+            align-items: center;
             color: white;
-            padding: 90px 0;
+            overflow: hidden;
+            background-color: var(--navy-dark);
             border-bottom: 4px solid var(--gold-accent);
         }
-        .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 50px; align-items: center; }
+
+        /* Layer 1: Slideshow Images */
+        .hero-bg-slider {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out, transform 6s ease-out;
+            transform: scale(1.05);
+        }
+        .hero-slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .hero-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 0;
+        }
+
+        /* Layer 2: Dark Navy Executive Overlay agar teks selalu jelas terbaca */
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: linear-gradient(
+                90deg,
+                rgba(6, 23, 39, 0.90) 0%,
+                rgba(10, 37, 64, 0.78) 55%,
+                rgba(6, 23, 39, 0.45) 100%
+            );
+        }
+
+        /* Layer 3: Foreground Text & Buttons */
+        .hero-content-wrap {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            padding: 80px 0;
+        }
+        .hero-text-box {
+            max-width: 720px;
+        }
         .hero-badge {
             display: inline-block;
-            font-size: 0.82rem;
+            font-size: 0.85rem;
             font-weight: 700;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
             color: #93c5fd;
             border-left: 3px solid var(--gold-accent);
-            padding-left: 10px;
-            margin-bottom: 16px;
+            padding-left: 12px;
+            margin-bottom: 18px;
         }
-        .hero-title { font-size: 2.8rem; font-weight: 900; color: #ffffff; line-height: 1.25; margin-bottom: 20px; }
-        .hero-desc { font-size: 1.1rem; color: #cbd5e1; margin-bottom: 35px; line-height: 1.8; font-weight: 300; }
-        .hero-actions { display: flex; gap: 16px; }
+        .hero-title { 
+            font-size: 3rem; 
+            font-weight: 900; 
+            color: #ffffff; 
+            line-height: 1.25; 
+            margin-bottom: 22px; 
+            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+        }
+        .hero-desc { 
+            font-size: 1.12rem; 
+            color: #e2e8f0; 
+            margin-bottom: 36px; 
+            line-height: 1.85; 
+            font-weight: 300; 
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        }
+        .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
         
         .btn {
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            padding: 12px 28px;
-            font-size: 0.95rem;
+            padding: 14px 28px;
+            font-size: 0.98rem;
             font-weight: 600;
             border-radius: var(--radius);
             cursor: pointer;
             transition: var(--transition);
         }
-        .btn-primary { background-color: var(--blue-interactive); color: white; border: none; }
-        .btn-primary:hover { background-color: #1d4ed8; }
-        .btn-outline { background: transparent; color: white; border: 1px solid rgba(255,255,255,0.4); }
-        .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: white; }
+        .btn-primary { background-color: var(--blue-interactive); color: white; border: none; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4); }
+        .btn-primary:hover { background-color: #1d4ed8; transform: translateY(-2px); }
+        .btn-outline { background: rgba(6, 23, 39, 0.45); backdrop-filter: blur(4px); color: white; border: 1px solid rgba(255,255,255,0.6); }
+        .btn-outline:hover { background: rgba(255,255,255,0.18); border-color: white; transform: translateY(-2px); }
+
+        /* Slider Arrows & Bottom Bar */
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(6, 23, 39, 0.55);
+            backdrop-filter: blur(4px);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            z-index: 4;
+        }
+        .slider-btn:hover { background: var(--blue-interactive); border-color: white; }
+        .slider-btn.prev { left: 20px; }
+        .slider-btn.next { right: 20px; }
+
+        .hero-bottom-bar {
+            position: absolute;
+            bottom: 24px;
+            left: 0;
+            right: 0;
+            z-index: 4;
+        }
+        .hero-bottom-inner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .slide-caption-text {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            background: rgba(6, 23, 39, 0.65);
+            backdrop-filter: blur(4px);
+            padding: 6px 14px;
+            border-radius: var(--radius);
+            border-left: 3px solid var(--gold-accent);
+        }
+        .slider-dots {
+            display: flex;
+            gap: 8px;
+        }
+        .slider-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .slider-dot.active {
+            background: #ffffff;
+            width: 28px;
+            border-radius: 5px;
+        }
 
         /* SECTION HEADER */
         .section-header { text-align: center; max-width: 750px; margin: 0 auto 50px; }
@@ -172,7 +312,7 @@
         }
 
         /* ACADEMIC FEATURES GRID */
-        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
         .card-feature {
             background: var(--bg-surface);
             border: 1px solid var(--border-color);
@@ -180,7 +320,11 @@
             padding: 32px 24px;
             transition: var(--transition);
         }
-        .card-feature:hover { border-color: var(--navy-primary); box-shadow: var(--shadow-card); transform: translateY(-4px); }
+        .card-feature:hover {
+            border-color: var(--blue-interactive);
+            box-shadow: 0 12px 24px rgba(37, 99, 235, 0.12), 0 0 0 2px rgba(37, 99, 235, 0.15);
+            transform: translateY(-6px);
+        }
         .card-icon {
             font-size: 1.8rem;
             color: var(--navy-primary);
@@ -192,50 +336,67 @@
             align-items: center;
             justify-content: center;
             border-radius: var(--radius);
+            transition: var(--transition);
+        }
+        .card-feature:hover .card-icon {
+            background-color: var(--navy-primary);
+            color: #ffffff;
         }
         .card-feature h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; color: var(--navy-primary); }
         .card-feature p { font-size: 0.92rem; color: var(--text-body); }
 
-        /* FACILITIES & LABS */
+        /* FACILITIES & LABS + ELEVATED HIGHLIGHT HOVER */
         .bg-alt { background-color: var(--bg-alt); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 30px; }
+        
         .card-facility {
             background: var(--bg-surface);
             border: 1px solid var(--border-color);
             border-radius: var(--radius);
             overflow: hidden;
             box-shadow: var(--shadow-subtle);
+            transition: var(--transition);
+            position: relative;
         }
-        .card-facility img { width: 100%; height: 210px; object-fit: cover; border-bottom: 1px solid var(--border-color); }
+        .card-facility:hover {
+            transform: translateY(-8px);
+            border-color: var(--blue-interactive);
+            box-shadow: 0 16px 32px rgba(10, 37, 64, 0.15), 0 0 0 3px rgba(37, 99, 235, 0.25);
+        }
+        .facility-img-wrap {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-color);
+            background-color: #e2e8f0;
+        }
+        .facility-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0;
+            transition: transform 0.45s ease;
+        }
+        .card-facility:hover .facility-img-wrap img {
+            transform: scale(1.06);
+        }
         .card-facility-body { padding: 24px; }
-        .card-facility-body h3 { font-size: 1.2rem; font-weight: 700; color: var(--navy-primary); margin-bottom: 10px; }
-        .card-facility-body p { font-size: 0.92rem; color: var(--text-body); margin-bottom: 16px; }
+        .card-facility-body h3 { font-size: 1.2rem; font-weight: 700; color: var(--navy-primary); margin-bottom: 10px; transition: var(--transition); }
+        .card-facility:hover .card-facility-body h3 { color: var(--blue-interactive); }
+        .card-facility-body p { font-size: 0.92rem; color: var(--text-body); margin-bottom: 0; }
 
-        /* MEDIA RESERVED SECTION (Requirement IV) */
+        /* MEDIA RESERVED SECTION */
         .video-container-box {
             background-color: var(--navy-primary);
             color: white;
             border-radius: var(--radius);
-            padding: 40px;
-            margin-top: 40px;
+            padding: 36px;
+            margin-top: 48px;
             border-left: 5px solid var(--gold-accent);
         }
         .video-container-box h3 { color: white; font-size: 1.5rem; margin-bottom: 10px; }
         .video-wrapper { margin-top: 24px; background-color: black; border-radius: var(--radius); overflow: hidden; }
-        .video-wrapper video { width: 100%; max-height: 480px; }
-
-        /* AI COLLABORATION LOG (+10% Bonus Requirement) */
-        .ai-log-box {
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-left: 4px solid var(--navy-primary);
-            border-radius: var(--radius);
-            padding: 24px;
-            margin-top: 60px;
-        }
-        .ai-log-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-        .ai-log-header h4 { font-size: 1.1rem; color: var(--navy-primary); font-weight: 700; }
-        .ai-log-content { font-size: 0.9rem; color: var(--text-body); line-height: 1.7; }
+        .video-wrapper video { width: 100%; max-height: 500px; object-fit: cover; }
 
         /* FOOTER */
         footer { background-color: var(--navy-dark); color: #94a3b8; padding: 60px 0 30px; font-size: 0.9rem; border-top: 3px solid var(--navy-primary); }
@@ -246,10 +407,42 @@
         .footer-col ul li a:hover { color: white; text-decoration: underline; }
         .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 24px; text-align: center; font-size: 0.85rem; }
 
-        @media (max-width: 868px) {
-            .hero-grid, .footer-grid { grid-template-columns: 1fr; }
-            .nav-menu { display: none; }
+        /* ==========================================================================
+           RESPONSIVE MEDIA QUERIES (TABLET & MOBILE)
+           ========================================================================== */
+        @media (max-width: 960px) {
+            .hero-title { font-size: 2.3rem; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .slider-btn { width: 36px; height: 36px; }
+            .slider-btn.prev { left: 10px; }
+            .slider-btn.next { right: 10px; }
+        }
+
+        @media (max-width: 680px) {
             .top-bar { display: none; }
+            .nav-container { flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px 0; }
+            .nav-menu { width: 100%; gap: 14px; justify-content: flex-start; }
+            .nav-link { font-size: 0.88rem; }
+            
+            .hero { min-height: 82vh; }
+            .hero-overlay {
+                background: linear-gradient(
+                    180deg,
+                    rgba(6, 23, 39, 0.85) 0%,
+                    rgba(10, 37, 64, 0.88) 100%
+                );
+            }
+            .hero-content-wrap { padding: 60px 0 90px; }
+            .hero-title { font-size: 1.85rem; }
+            .hero-desc { font-size: 0.98rem; }
+            .slider-btn { display: none; } /* Di HP cukup pakai swipe/dots & auto-play agar tidak menutupi teks */
+            .hero-bottom-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .slide-caption-text { font-size: 0.78rem; }
+
+            .section-padding { padding: 56px 0; }
+            .section-title { font-size: 1.75rem; }
+            .video-container-box { padding: 24px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 28px; }
         }
     </style>
 </head>
@@ -269,7 +462,7 @@
         </div>
     </div>
 
-    <!-- MAIN NAVBAR WITH CROSS-PAGE NAVIGATION -->
+    <!-- MAIN NAVBAR -->
     <header class="navbar">
         <div class="container nav-container">
             <a href="index.html" class="brand-logo">
@@ -280,7 +473,6 @@
                 </div>
             </a>
 
-            <!-- Cross-Page Nav Links (Requirement III) -->
             <nav class="nav-menu">
                 <a href="index.html" class="nav-link active">系所簡介</a>
                 <a href="#vision" class="nav-link">辦學願景</a>
@@ -291,27 +483,61 @@
         </div>
     </header>
 
-    <!-- HERO EXECUTIVE BANNER -->
-    <section class="hero">
-        <div class="container hero-grid">
-            <div>
-                <span class="hero-badge">ACADEMIC EXCELLENCE & SUSTAINABILITY</span>
-                <h1 class="hero-title">培育具備誠正誠信與數位戰略思考之商業領袖</h1>
-                <p class="hero-desc">
-                    慈濟大學經營管理學系致力於高階企業管理教育，融會智慧零售、ESG永續治理與哈佛個案實務教學，培育符合國際企業期待之專業經理人。
-                </p>
-                <div class="hero-actions">
-                    <a href="studentworks.html" class="btn btn-primary">
-                        <i class="fa-solid fa-award"></i> 檢視學生專題研究成果
-                    </a>
-                    <a href="#facilities" class="btn btn-outline">
-                        <i class="fa-solid fa-network-wired"></i> 專業特色實驗室
-                    </a>
+    <!-- FULL-SCREEN HERO BANNER WITH BACKGROUND SLIDESHOW -->
+    <section class="hero" id="heroSlider">
+        <!-- Background Slides -->
+        <div class="hero-bg-slider">
+            <div class="hero-slide active" data-caption="國際化商管教學與人文素養培育">
+                <img src="graph/hero_banner_1.jpg" alt="慈濟大學經營管理學系校園環境" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=85';">
+            </div>
+            <div class="hero-slide" data-caption="哈佛個案實務研討與高階決策訓練">
+                <img src="graph/hero_banner_2.jpg" alt="哈佛個案研討與團隊策略分析" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1600&q=85';">
+            </div>
+            <div class="hero-slide" data-caption="智慧零售實驗與商業大數據應用">
+                <img src="graph/hero_banner_3.jpg" alt="智慧新零售與商業數據分析" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=85';">
+            </div>
+            <div class="hero-slide" data-caption="ESG永續治理與多元企業實習接軌">
+                <img src="graph/hero_banner_4.jpg" alt="ESG企業永續與產學實習交流" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&q=85';">
+            </div>
+        </div>
+
+        <!-- Dark Gradient Overlay -->
+        <div class="hero-overlay"></div>
+
+        <!-- Foreground Text & Buttons -->
+        <div class="hero-content-wrap">
+            <div class="container">
+                <div class="hero-text-box">
+                    <span class="hero-badge">ACADEMIC EXCELLENCE & SUSTAINABILITY</span>
+                    <h1 class="hero-title">培育具備誠正誠信與數位戰略思考之商業領袖</h1>
+                    <p class="hero-desc">
+                        慈濟大學經營管理學系致力於高階企業管理教育，融會智慧零售、ESG永續治理與哈佛個案實務教學，培育符合國際企業期待之專業經理人。
+                    </p>
+                    <div class="hero-actions">
+                        <a href="studentworks.html" class="btn btn-primary">
+                            <i class="fa-solid fa-award"></i> 檢視學生專題研究成果
+                        </a>
+                        <a href="#facilities" class="btn btn-outline">
+                            <i class="fa-solid fa-network-wired"></i> 專業特色實驗室
+                        </a>
+                    </div>
                 </div>
             </div>
-            <div>
-                <!-- Relative path hero image (Requirement III) -->
-                <img src="graph/hero_banner.jpg" alt="慈濟大學經營管理學系" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80';">
+        </div>
+
+        <!-- Prev / Next Arrows -->
+        <button class="slider-btn prev" onclick="changeSlide(-1)" aria-label="上一張"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="slider-btn next" onclick="changeSlide(1)" aria-label="下一張"><i class="fa-solid fa-chevron-right"></i></button>
+
+        <!-- Bottom Caption & Dots Indicator -->
+        <div class="hero-bottom-bar">
+            <div class="container hero-bottom-inner">
+                <div class="slider-dots">
+                    <button class="slider-dot active" onclick="goToSlide(0)" aria-label="第1張"></button>
+                    <button class="slider-dot" onclick="goToSlide(1)" aria-label="第2張"></button>
+                    <button class="slider-dot" onclick="goToSlide(2)" aria-label="第3張"></button>
+                    <button class="slider-dot" onclick="goToSlide(3)" aria-label="第4張"></button>
+                </div>
             </div>
         </div>
     </section>
@@ -352,7 +578,7 @@
         </div>
     </section>
 
-    <!-- SPECIALIZED LABORATORIES & FACILITIES (Relative paths required) -->
+    <!-- SPECIALIZED LABORATORIES & FACILITIES -->
     <section class="section-padding bg-alt" id="facilities">
         <div class="container">
             <div class="section-header">
@@ -361,27 +587,30 @@
             </div>
 
             <div class="grid-3">
-                <!-- Facility 1 (Relative Path) -->
                 <div class="card-facility">
-                    <img src="graph/lab_case.jpg" alt="個案教學研討室" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80';">
+                    <div class="facility-img-wrap">
+                        <img src="graph/lab_case.jpg" alt="個案教學研討室" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=80';">
+                    </div>
                     <div class="card-facility-body">
                         <h3>高階決策個案研討室</h3>
                         <p>比照國際商學院標準建置之梯形研討空間，提供翻轉教育、團體談判與口語表達演練。</p>
                     </div>
                 </div>
 
-                <!-- Facility 2 (Relative Path) -->
                 <div class="card-facility">
-                    <img src="graph/lab_coffee.jpg" alt="知足咖啡館實習教室" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=600&q=80';">
+                    <div class="facility-img-wrap">
+                        <img src="graph/lab_coffee.jpg" alt="知足咖啡館實習教室" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=700&q=80';">
+                    </div>
                     <div class="card-facility-body">
                         <h3>經營管理實習教室 (知足咖啡館)</h3>
                         <p>提供完整商業服務流程、外場服務品質管理與營運財務管理之實境操作場域。</p>
                     </div>
                 </div>
 
-                <!-- Facility 3 (Relative Path) -->
                 <div class="card-facility">
-                    <img src="graph/lab_smartstore.jpg" alt="智慧商店實驗室" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1555421689-491a97ff2040?auto=format&fit=crop&w=600&q=80';">
+                    <div class="facility-img-wrap">
+                        <img src="graph/lab_smartstore.jpg" alt="智慧商店實驗室" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1555421689-491a97ff2040?auto=format&fit=crop&w=700&q=80';">
+                    </div>
                     <div class="card-facility-body">
                         <h3>智慧商店實驗室</h3>
                         <p>建置無人零售與新零售技術環境，讓學生深入體驗資訊系統與消費行為數據採集。</p>
@@ -389,7 +618,7 @@
                 </div>
             </div>
 
-            <!-- RESERVED SPACE FOR DEPARTMENT PROMOTIONAL VIDEO (Requirement IV) -->
+            <!-- RESERVED SPACE FOR DEPARTMENT PROMOTIONAL VIDEO -->
             <div class="video-container-box" id="media">
                 <h3><i class="fa-solid fa-circle-play"></i> 系所介紹與教學環境影片</h3>
                 <p style="font-size: 0.95rem; opacity: 0.9;">預留之系所宣傳短片播放空間（使用相對路徑 graph/dept_video.mp4 載入）：</p>
@@ -404,69 +633,64 @@
         </div>
     </section>
 
- 
-<!-- CAREER & INDUSTRY PARTNERSHIPS SECTION -->
-<section class="section-padding bg-alt" id="career-pathways">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-subtitle">CAREER & INDUSTRY PARTNERSHIPS</span>
-            <h2 class="section-title">產學合作與職涯發展地圖</h2>
-        </div>
-
-        <div class="grid-3">
-            <!-- Card 1: Corporate Internships -->
-            <div class="card-facility" style="padding: 28px 24px; border-top: 3px solid var(--navy-primary);">
-                <div style="font-size: 1.8rem; color: var(--navy-primary); margin-bottom: 12px;">
-                    <i class="fa-solid fa-handshake-simple"></i>
-                </div>
-                <h3>多元企業實習網絡</h3>
-                <p style="font-size: 0.9rem; margin-bottom: 16px;">與跨國企業及本土知名機構建立深厚實習合作關係，協助學子畢業前累積實務經驗。</p>
-                <div style="border-top: 1px solid var(--border-color); padding-top: 12px;">
-                    <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">核心合作單位：</span>
-                    <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;">
-                        <span style="background: var(--bg-ground); border: 1px solid var(--border-color); font-size: 0.8rem; padding: 3px 8px; color: var(--text-body);">大愛感恩科技</span>
-                        <span style="background: var(--bg-ground); border: 1px solid var(--border-color); font-size: 0.8rem; padding: 3px 8px; color: var(--text-body);">靜思書軒</span>
-                        <span style="background: var(--bg-ground); border: 1px solid var(--border-color); font-size: 0.8rem; padding: 3px 8px; color: var(--text-body);">金融與流通企業</span>
-                    </div>
-                </div>
+    <!-- CAREER & INDUSTRY PARTNERSHIPS SECTION -->
+    <section class="section-padding" id="career-pathways">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">CAREER & INDUSTRY PARTNERSHIPS</span>
+                <h2 class="section-title">產學合作與職涯發展地圖</h2>
             </div>
 
-            <!-- Card 2: Graduate Employment Domains -->
-            <div class="card-facility" style="padding: 28px 24px; border-top: 3px solid var(--navy-primary);">
-                <div style="font-size: 1.8rem; color: var(--navy-primary); margin-bottom: 12px;">
-                    <i class="fa-solid fa-briefcase"></i>
-                </div>
-                <h3>畢業生多元就業進路</h3>
-                <p style="font-size: 0.9rem; margin-bottom: 16px;">畢業生廣泛任職於科技業、金融機構、零售流通及永續顧問機構，發揮跨域管理解決能力。</p>
-                <div style="border-top: 1px solid var(--border-color); padding-top: 12px;">
-                    <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">主要進路領域：</span>
-                    <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;">
-                        <span style="background: var(--bg-ground); border: 1px solid var(--border-color); font-size: 0.8rem; padding: 3px 8px; color: var(--text-body);">數據分析師</span>
-                        <span style="background: var(--bg-ground); border: 1px solid var(--border-color); font-size: 0.8rem; padding: 3px 8px; color: var(--text-body);">品牌行銷企劃</span>
-                        <span style="background: var(--bg-ground); border: 1px solid var(--border-color); font-size: 0.8rem; padding: 3px 8px; color: var(--text-body);">ESG永續管理師</span>
+            <div class="grid-3">
+                <div class="card-facility" style="padding: 28px 24px; border-top: 3px solid var(--navy-primary);">
+                    <div style="font-size: 1.8rem; color: var(--navy-primary); margin-bottom: 12px;">
+                        <i class="fa-solid fa-handshake-simple"></i>
+                    </div>
+                    <h3 style="margin-bottom: 10px;">多元企業實習網絡</h3>
+                    <p style="font-size: 0.9rem; margin-bottom: 16px;">與跨國企業及本土知名機構建立深厚實習合作關係，協助學子畢業前累積實務經驗。</p>
+                    <div style="border-top: 1px solid var(--border-color); padding-top: 12px;">
+                        <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">核心合作單位：</span>
+                        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;">
+                            <span style="background: var(--bg-ground); border: 1px solid var(--border-color); font-size: 0.8rem; padding: 3px 8px; color: var(--text-body);">大愛感恩科技</span>
+                            <span style="background: var(--bg-ground); border: 1px solid var(--border-color); font-size: 0.8rem; padding: 3px 8px; color: var(--text-body);">靜思書軒</span>
+                            <span style="background: var(--bg-ground); border: 1px solid var(--border-color); font-size: 0.8rem; padding: 3px 8px; color: var(--text-body);">金融與流通企業</span>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Card 3: Global Dual Degree & Exchange -->
-            <div class="card-facility" style="padding: 28px 24px; border-top: 3px solid var(--navy-primary);">
-                <div style="font-size: 1.8rem; color: var(--navy-primary); margin-bottom: 12px;">
-                    <i class="fa-solid fa-globe"></i>
+                <div class="card-facility" style="padding: 28px 24px; border-top: 3px solid var(--navy-primary);">
+                    <div style="font-size: 1.8rem; color: var(--navy-primary); margin-bottom: 12px;">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <h3 style="margin-bottom: 10px;">畢業生多元就業進路</h3>
+                    <p style="font-size: 0.9rem; margin-bottom: 16px;">畢業生廣泛任職於科技業、金融機構、零售流通及永續顧問機構，發揮跨域管理解決能力。</p>
+                    <div style="border-top: 1px solid var(--border-color); padding-top: 12px;">
+                        <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">主要進路領域：</span>
+                        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;">
+                            <span style="background: var(--bg-ground); border: 1px solid var(--border-color); font-size: 0.8rem; padding: 3px 8px; color: var(--text-body);">數據分析師</span>
+                            <span style="background: var(--bg-ground); border: 1px solid var(--border-color); font-size: 0.8rem; padding: 3px 8px; color: var(--text-body);">品牌行銷企劃</span>
+                            <span style="background: var(--bg-ground); border: 1px solid var(--border-color); font-size: 0.8rem; padding: 3px 8px; color: var(--text-body);">ESG永續管理師</span>
+                        </div>
+                    </div>
                 </div>
-                <h3>國際交流與雙聯學制</h3>
-                <p style="font-size: 0.9rem; margin-bottom: 16px;">積極鏈結海外姐妹校，提供海外暑期研修、交換學生及國際雙聯學位申請管道。</p>
-                <div style="border-top: 1px solid var(--border-color); padding-top: 12px;">
-                    <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">國際化特色：</span>
-                    <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;">
-                        <span style="background: var(--bg-ground); border: 1px solid var(--border-color); font-size: 0.8rem; padding: 3px 8px; color: var(--text-body);">雙語授課模組</span>
-                        <span style="background: var(--bg-ground); border: 1px solid var(--border-color); font-size: 0.8rem; padding: 3px 8px; color: var(--text-body);">姐妹校交換研修</span>
+
+                <div class="card-facility" style="padding: 28px 24px; border-top: 3px solid var(--navy-primary);">
+                    <div style="font-size: 1.8rem; color: var(--navy-primary); margin-bottom: 12px;">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <h3 style="margin-bottom: 10px;">國際交流與雙聯學制</h3>
+                    <p style="font-size: 0.9rem; margin-bottom: 16px;">積極鏈結海外姐妹校，提供海外暑期研修、交換學生及國際雙聯學位申請管道。</p>
+                    <div style="border-top: 1px solid var(--border-color); padding-top: 12px;">
+                        <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">國際化特色：</span>
+                        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;">
+                            <span style="background: var(--bg-ground); border: 1px solid var(--border-color); font-size: 0.8rem; padding: 3px 8px; color: var(--text-body);">雙語授課模組</span>
+                            <span style="background: var(--bg-ground); border: 1px solid var(--border-color); font-size: 0.8rem; padding: 3px 8px; color: var(--text-body);">姐妹校交換研修</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
-
+    </section>
 
     <!-- FOOTER -->
     <footer>
@@ -513,6 +737,56 @@
             </div>
         </div>
     </footer>
+
+    <!-- JAVASCRIPT FOR FULL-SCREEN AUTO-SLIDESHOW -->
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        const captionDisplay = document.getElementById('slideCaptionDisplay');
+        let slideInterval;
+
+        function showSlide(index) {
+            if (index >= slides.length) currentSlide = 0;
+            else if (index < 0) currentSlide = slides.length - 1;
+            else currentSlide = index;
+
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+
+            const activeSlide = slides[currentSlide];
+            activeSlide.classList.add('active');
+            dots[currentSlide].classList.add('active');
+
+            // Update caption otomatis sesuai slide aktif
+            if (captionDisplay && activeSlide.dataset.caption) {
+                captionDisplay.textContent = activeSlide.dataset.caption;
+            }
+        }
+
+        function changeSlide(step) {
+            showSlide(currentSlide + step);
+            resetTimer();
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+            resetTimer();
+        }
+
+        function startTimer() {
+            slideInterval = setInterval(() => {
+                showSlide(currentSlide + 1);
+            }, 4500);
+        }
+
+        function resetTimer() {
+            clearInterval(slideInterval);
+            startTimer();
+        }
+
+        startTimer();
+    </script>
 
 </body>
 </html>
